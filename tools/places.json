@@ -1,0 +1,20 @@
+[
+ {"code": "StetsonEastDining", "name": "The Eatery at Stetson East", "kind": "dining", "about": "Dining hall", "building": "SE", "ll": [42.34132, -71.09018]},
+ {"code": "IVDining", "name": "International Village Dining Hall", "kind": "dining", "about": "Dining hall", "building": "INVO", "in": "International Village", "ll": [42.33541, -71.08899]},
+ {"code": "Outtakes", "name": "Outtakes at Stetson West", "kind": "dining", "about": "Grab-and-go", "building": "SW", "ll": [42.34093, -71.09049]},
+ {"code": "SocialHouse", "name": "Social House at Stetson West", "kind": "dining", "about": "Late-night dining", "building": "SW", "ll": [42.34089, -71.09064]},
+ {"code": "Centennial", "name": "Centennial Common", "kind": "outdoor", "osm": "way/475558500"},
+ {"code": "LibraryQuad", "name": "Library Quad", "kind": "outdoor", "osm": ["way/772510536", "way/772510537", "way/772510538"]},
+ {"code": "Krentzman", "name": "Krentzman Quad", "kind": "outdoor", "osm": "way/546932354"},
+ {"code": "ScienceQuad", "name": "Science Quad", "kind": "outdoor", "osm": "way/220488482"},
+ {"code": "SculpturePark", "name": "Sculpture Park", "kind": "outdoor", "osm": "way/220484728"},
+ {"code": "WVQuad", "name": "West Village Quad", "kind": "outdoor", "osm": "way/475558501"},
+ {"code": "Carter", "name": "Carter Field", "kind": "outdoor", "osm": "way/29830476"},
+ {"code": "Sweeney", "name": "Sweeney Field", "kind": "outdoor", "osm": "way/589006708"},
+ {"code": "ForsythPark", "name": "Forsyth Park", "kind": "outdoor", "osm": "way/29830034"},
+ {"code": "SWCorridor", "name": "Southwest Corridor Park", "kind": "outdoor", "osm": "way/88779191"},
+ {"code": "RoseGarden", "name": "Kelleher Rose Garden", "kind": "outdoor", "osm": "way/29078412"},
+ {"code": "MFA", "name": "Museum of Fine Arts", "kind": "landmark", "osm": "relation/63938"},
+ {"code": "SymphonyHall", "name": "Symphony Hall", "kind": "landmark", "osm": "way/29560864"},
+ {"code": "FenwayPark", "name": "Fenway Park", "kind": "landmark", "osm": "relation/11188464"}
+]

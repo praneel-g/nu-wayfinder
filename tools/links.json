@@ -1,0 +1,13 @@
+[
+  {
+    "id": "columbus-garage-rear",
+    "note": "The service road behind Columbus Parking Garage (along the tracks) meets the EXP sidewalk; OpenStreetMap leaves a 5 m gap, so routes could not walk behind the garage.",
+    "a": 11042509798,
+    "b": 11940678249,
+    "name": "the path behind Columbus Parking Garage",
+    "name_ways": [
+      89534008,
+      1189178626
+    ]
+  }
+]

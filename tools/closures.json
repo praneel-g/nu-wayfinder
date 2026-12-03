@@ -1,0 +1,16 @@
+[
+  {
+    "id": "ruggles-columbus",
+    "label": "Ruggles Columbus Ave entrance is closed",
+    "detail": "Closed for renovation until about 2028. Use the upper or lower busway.",
+    "source": "https://www.mbta.com/projects/ruggles-station-improvements",
+    "ways": [1487515638, 1487515639]
+  },
+  {
+    "id": "symphony",
+    "label": "Symphony station is closed",
+    "detail": "Green Line trains skip it until about mid-2029. Use Northeastern University (Green Line E) or Massachusetts Ave (Orange Line).",
+    "source": "https://www.boston.gov/departments/transportation/boston-mbta-shutdowns-2026",
+    "station": "Symphony"
+  }
+]

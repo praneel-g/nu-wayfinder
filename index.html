@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Northeastern Wayfinder</title>
+<meta name="description" content="Quickest walking routes between Northeastern University Boston campus buildings, dining halls and open spaces, using the tunnels when they help.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="style.css?v=2026-12-03h">
+</head>
+<body>
+<div class="app">
+  <aside class="panel" aria-label="Directions">
+    <header class="head">
+      <div class="head-top">
+        <h1>Northeastern Wayfinder</h1>
+        <div class="theme" role="radiogroup" aria-label="Colour theme">
+          <label title="Light"><input type="radio" name="theme" value="light" aria-label="Light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></label>
+          <label title="Match system"><input type="radio" name="theme" value="auto" aria-label="Match system"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M12 3.5a8.5 8.5 0 0 1 0 17z"/></svg></label>
+          <label title="Dark"><input type="radio" name="theme" value="dark" aria-label="Dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg></label>
+        </div>
+      </div>
+      <p class="lede">Quickest routes around the Boston campus, through the tunnels when they help. Open construction closures are built in.</p>
+    </header>
+
+    <section class="card route" aria-labelledby="route-h">
+      <h2 id="route-h" class="vh">Directions</h2>
+      <form id="route-form" class="route-grid">
+        <label for="from">From</label>
+        <div class="combo"><input id="from" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="from-list" autocomplete="off" spellcheck="false" enterkeyhint="go" placeholder="Search a building, dining hall or place"><ul id="from-list" role="listbox" aria-label="Places" hidden></ul></div>
+        <button type="button" id="swap" class="icon-btn" title="Swap from and to" aria-label="Swap from and to">⇅</button>
+        <label for="to">To</label>
+        <div class="combo"><input id="to" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="to-list" autocomplete="off" spellcheck="false" enterkeyhint="go" placeholder="Search a building, dining hall or place"><ul id="to-list" role="listbox" aria-label="Places" hidden></ul></div>
+        <button type="button" id="locate" class="icon-btn" title="Start from your location" aria-label="Start from your location">◎</button>
+      </form>
+      <div class="modes" role="radiogroup" aria-label="Travel mode">
+        <label><input type="radio" name="mode" id="m-walk" checked><span>Walk</span></label>
+        <label><input type="radio" name="mode" id="m-bike"><span>Bike</span></label>
+      </div>
+      <details id="walk-opts" class="fold opts">
+        <summary><span>Route options</span><span id="opts-sum" class="sum"></span></summary>
+        <label class="switch"><input type="checkbox" id="prefer"> Prefer tunnels <span>stay indoors where it makes sense, even if it takes a little longer</span></label>
+        <label class="switch"><input type="checkbox" id="access"> Step-free <span>no stairs; uses accessible entrances and tunnel elevators where they&rsquo;re mapped</span></label>
+        <fieldset class="tri">
+          <legend>Cut through buildings</legend>
+          <div class="seg" role="radiogroup" aria-label="Cut through buildings">
+            <label><input type="radio" name="cut" value="" checked><span>No</span></label>
+            <label><input type="radio" name="cut" value="yes"><span>If faster</span></label>
+            <label><input type="radio" name="cut" value="prefer"><span>Prefer</span></label>
+          </div>
+          <span class="hint">any building with two or more mapped doors; some doors need a Husky Card or are locked after hours</span>
+        </fieldset>
+      </details>
+      <div id="result" class="result" aria-live="polite"></div>
+    </section>
+
+    <section id="detail" class="card detail" aria-live="polite" hidden></section>
+
+    <details class="card fold">
+      <summary><h2>Tunnel-connected buildings</h2></summary>
+      <ul id="buildings" class="blist"></ul>
+    </details>
+
+    <details class="foot fold">
+      <summary>About and sources</summary>
+      <p>Tunnel layout and icons from the <a href="https://news.northeastern.edu/2018/01/16/northeastern-tunnel-system">2018 Northeastern News tunnel map</a>, aligned to building outlines from Northeastern's <a href="https://experience.arcgis.com/experience/b24181de18b74d20a369865de2a44ef3/page/Boston-Campus">campus map</a> (Planning, Real Estate, and Facilities), which also supplies the building details and amenities. Walking network, places and basemap © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors. Ruggles closure per the <a href="https://www.mbta.com/projects/ruggles-station-improvements">MBTA</a>. Tunnel details may have changed since 2018; times assume about 1.3 m/s and are approximate.</p>
+    </details>
+  </aside>
+  <main id="map" aria-label="Map"></main>
+</div>
+
+<!-- moved into the map's top-right corner by app.js -->
+<details id="mapctl" class="mapctl">
+  <summary title="Map layers and key" aria-label="Map layers and key"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2 1 8l11 6 11-6zm0 15.2L3.4 12.5 1 13.8 12 20l11-6.2-2.4-1.3z"/></svg><span>Layers</span></summary>
+  <div class="mc-body">
+    <h3>Show on the map</h3>
+    <div id="layers" class="toggles layers"></div>
+    <div class="toggles">
+      <label><input type="checkbox" id="t-art"> Tunnel map (art and icons)</label>
+    </div>
+    <h3>Key</h3>
+    <ul id="legend" class="legend"></ul>
+  </div>
+</details>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="data/tunnels.js?v=2026-12-03h"></script>
+<script src="data/walk.js?v=2026-12-03h"></script>
+<script src="data/amenities.js?v=2026-12-03h"></script>
+<script src="data/labels.js?v=2026-12-03h"></script>
+<script src="app.js?v=2026-12-03h"></script>
+</body>
+</html>
